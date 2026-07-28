@@ -1,18 +1,17 @@
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from datetime import timedelta
-
 from urllib.parse import urljoin
+
 from feedgen.feed import FeedGenerator
 
 from .files import FileMetadata
 
 
 def format_itunes_duration(td: timedelta) -> str:
-    return "{hours:02d}:{minutes:02d}:{seconds:02d}".format(
-        hours=td.seconds // 3600,
-        minutes=(td.seconds // 60) % 60,
-        seconds=int(td.seconds % 60),
-    )
+    hours = td.seconds // 3600
+    minutes = (td.seconds // 60) % 60
+    seconds = int(td.seconds % 60)
+    return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
 
 def add_entry(fg, md: FileMetadata) -> None:

@@ -1,16 +1,15 @@
-from logging import getLogger
 import hashlib
-from datetime import timedelta, datetime, timezone
+from datetime import datetime, timedelta, timezone
+from logging import getLogger
 from urllib.parse import urljoin
 
-import yaml
 import mutagen
-
+import yaml
 
 STANDARDISED_MIMETYPES = {"audio/mpeg", "audio/mp4"}
 
 
-class FileMetadata(object):
+class FileMetadata:
     def __init__(self, id, title, link, mimetype, published):
         self.id = id
         self.title = title

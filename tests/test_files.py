@@ -1,14 +1,14 @@
-from datetime import timedelta, datetime, timezone
-from pathlib import Path
+from datetime import datetime, timedelta, timezone
 from os import path
+from pathlib import Path
 
-from dircast.files import load_channel_file, find_files, FileMetadata, get_file_metadata
+from dircast.files import FileMetadata, find_files, get_file_metadata, load_channel_file
 
 HERE = Path(path.abspath(path.dirname(__file__)))
 
 
 def _published(filename):
-    p = (Path(HERE) / "test_data" / filename)
+    p = Path(HERE) / "test_data" / filename
     return datetime.fromtimestamp(p.stat().st_mtime, timezone.utc)
 
 

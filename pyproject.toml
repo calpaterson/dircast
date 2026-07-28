@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dircast"
+version = "0.1.0"
+description = "Create a podcast RSS feed for a directory of audio files"
+readme = "README.md"
+license = "GPL-3.0-only"
+requires-python = ">=3.9"
+maintainers = [{ name = "Cal Paterson" }]
+dependencies = [
+    "mutagen",
+    "click",
+    "pyyaml",
+    "feedgen",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+keywords = ["podcast", "rss", "feed"]
+
+[project.scripts]
+dircast = "dircast.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "mypy>=1.14",
+    "types-pyyaml",
+    "ruff>=0.11",
+    "lxml",
+    "build",
+]
+
+[project.urls]
+Repository = "https://github.com/calpaterson/dircast"
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["tests*"]
+
+[tool.mypy]
+check_untyped_defs = true
+no_implicit_optional = true
+warn_unused_configs = true
+warn_unused_ignores = true
+exclude = ["tests"]
+
+[[tool.mypy.overrides]]
+module = ["feedgen.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["mutagen"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

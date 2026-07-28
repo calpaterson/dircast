@@ -9,5 +9,5 @@ def pytest_assertrepr_compare(op, left, right):
     ):
         return [
             "Comparing FileMetadata instances:",
-            "   vals: %s != %s" % (vars(left), vars(right)),
+            f"   vals: {vars(left)} != {vars(right)}",
         ]

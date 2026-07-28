@@ -4,8 +4,8 @@ from urllib.parse import urljoin
 
 from lxml import etree
 
-from dircast.files import load_channel_file, find_files
 from dircast.feed import generate_feed
+from dircast.files import find_files, load_channel_file
 
 HERE = Path(path.abspath(path.dirname(__file__)))
 
@@ -17,7 +17,9 @@ def test_feed_with_no_files():
     channel = tree.findall("channel")[0]
     assert channel.findall("title")[0].text == channel_dict["title"]
     assert channel.findall("description")[0].text == channel_dict["description"]
-    assert channel.findall("link")[0].text == urljoin(channel_dict["base_url"], "index.rss")
+    assert channel.findall("link")[0].text == urljoin(
+        channel_dict["base_url"], "index.rss"
+    )
 
 
 def test_feed_with_some_files():

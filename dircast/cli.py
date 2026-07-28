@@ -1,11 +1,11 @@
-from logging import basicConfig, INFO, ERROR, getLogger
+from logging import ERROR, INFO, basicConfig, getLogger
 from pathlib import Path
-from sys import stderr, exit
+from sys import exit, stderr
 
 import click
 
-from dircast.files import load_channel_file, find_files
 from dircast.feed import generate_feed
+from dircast.files import find_files, load_channel_file
 
 
 @click.command()
