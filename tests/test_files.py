@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from os import path
 from pathlib import Path
 
@@ -9,7 +9,7 @@ HERE = Path(path.abspath(path.dirname(__file__)))
 
 def _published(filename):
     p = Path(HERE) / "test_data" / filename
-    return datetime.fromtimestamp(p.stat().st_mtime, timezone.utc)
+    return datetime.fromtimestamp(p.stat().st_mtime, UTC)
 
 
 def test_find_channel_file():

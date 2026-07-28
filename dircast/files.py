@@ -1,5 +1,5 @@
 import hashlib
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from logging import getLogger
 from urllib.parse import urljoin
 
@@ -72,7 +72,7 @@ def get_file_metadata(channel_url, mimetype, path):
         title=title,
         link=link,
         mimetype=mimetype,
-        published=datetime.fromtimestamp(mtime, timezone.utc),
+        published=datetime.fromtimestamp(mtime, UTC),
     )
     md.length = path.stat().st_size
     md.duration = timedelta(seconds=round(tag_info.info.length))
