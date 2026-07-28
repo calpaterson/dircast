@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import timedelta, datetime, timezone
 from pathlib import Path
 from os import path
 
@@ -7,11 +7,16 @@ from dircast.files import load_channel_file, find_files, FileMetadata
 HERE = Path(path.abspath(path.dirname(__file__)))
 
 
+def _published(filename):
+    p = (Path(HERE) / "test_data" / filename)
+    return datetime.fromtimestamp(p.stat().st_mtime, timezone.utc)
+
+
 def test_find_channel_file():
     expected = {
         "title": "All About Everything",
         "description": "A show about everything",
-        "url": "http://www.example.com/podcasts/everything/index.html",
+        "base_url": "http://www.example.com/podcasts/everything/",
     }
     assert expected == load_channel_file(Path(HERE) / "test_data" / "0")
 
@@ -23,6 +28,7 @@ def test_find_mp3_files():
         title="Some silence",
         link="http://example.com/1-some-silence.mp3",
         mimetype="audio/mpeg",
+        published=_published("0/1-some-silence.mp3"),
     )
     expected.length = 17870
     expected.duration = timedelta(seconds=1)
@@ -36,6 +42,7 @@ def test_find_m4a_files():
         title="Some silence",
         link="http://example.com/1-some-silence.m4a",
         mimetype="audio/mp4",
+        published=_published("1/1-some-silence.m4a"),
     )
     expected.length = 1193
     expected.duration = timedelta(seconds=1)
@@ -49,6 +56,7 @@ def test_handle_untagged_files():
         title="1-some-silence.m4a",
         link="http://example.com/1-some-silence.m4a",
         mimetype="audio/mp4",
+        published=_published("2/1-some-silence.m4a"),
     )
     expected.length = 1193
     expected.duration = timedelta(seconds=1)

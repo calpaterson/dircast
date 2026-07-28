@@ -1,5 +1,6 @@
 from os import path
 from pathlib import Path
+from urllib.parse import urljoin
 
 from lxml import etree
 
@@ -11,18 +12,18 @@ HERE = Path(path.abspath(path.dirname(__file__)))
 
 def test_feed_with_no_files():
     channel_dict = load_channel_file(Path(HERE) / "test_data" / "0")
-    feed = generate_feed(channel_dict, [])
+    feed = generate_feed(channel_dict, "index.rss", [])
     tree = etree.fromstring(feed)
     channel = tree.findall("channel")[0]
     assert channel.findall("title")[0].text == channel_dict["title"]
     assert channel.findall("description")[0].text == channel_dict["description"]
-    assert channel.findall("link")[0].text == channel_dict["url"]
+    assert channel.findall("link")[0].text == urljoin(channel_dict["base_url"], "index.rss")
 
 
 def test_feed_with_some_files():
     channel_dict = load_channel_file(Path(HERE) / "test_data" / "0")
     files = find_files("http://example.com", Path(HERE) / "test_data" / "0")
-    feed = generate_feed(channel_dict, files)
+    feed = generate_feed(channel_dict, "index.rss", files)
     tree = etree.fromstring(feed)
     items = tree.findall("channel")[0].findall("item")
     expected_titles = ["Some silence", "More silence", "Even more silence"]
