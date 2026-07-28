@@ -2,7 +2,7 @@ from datetime import timedelta, datetime, timezone
 from pathlib import Path
 from os import path
 
-from dircast.files import load_channel_file, find_files, FileMetadata
+from dircast.files import load_channel_file, find_files, FileMetadata, get_file_metadata
 
 HERE = Path(path.abspath(path.dirname(__file__)))
 
@@ -61,3 +61,13 @@ def test_handle_untagged_files():
     expected.length = 1193
     expected.duration = timedelta(seconds=1)
     assert files[0] == expected
+
+
+def test_link_construction_uses_filename_not_path():
+    md = get_file_metadata(
+        "http://example.com/",
+        "audio/mpeg",
+        Path(HERE) / "test_data" / "0" / "1-some-silence.mp3",
+    )
+    assert md.link == "http://example.com/1-some-silence.mp3"
+    assert "/home/" not in md.link

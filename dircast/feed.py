@@ -19,7 +19,7 @@ def add_entry(fg, md: FileMetadata) -> None:
     fe = fg.add_entry()
     fe.id(md.id)
     fe.title(md.title)
-    fe.enclosure(md.link, str(md.length), "audio/mpeg")
+    fe.enclosure(md.link, str(md.length), md.mimetype)
     fe.published(md.published)
     if md.duration is not None:
         fe.podcast.itunes_duration(format_itunes_duration(md.duration))

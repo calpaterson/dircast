@@ -28,3 +28,16 @@ def test_feed_with_some_files():
     items = tree.findall("channel")[0].findall("item")
     expected_titles = ["Some silence", "More silence", "Even more silence"]
     assert expected_titles == [i.findall("title")[0].text for i in items]
+
+    enclosure = items[0].findall("enclosure")[0]
+    assert enclosure.get("type") == "audio/mpeg"
+
+
+def test_feed_enclosure_uses_file_mimetype():
+    channel_dict = load_channel_file(Path(HERE) / "test_data" / "1")
+    files = find_files("http://example.com", Path(HERE) / "test_data" / "1")
+    feed = generate_feed(channel_dict, "index.rss", files)
+    tree = etree.fromstring(feed)
+    item = tree.findall("channel")[0].findall("item")[0]
+    enclosure = item.findall("enclosure")[0]
+    assert enclosure.get("type") == "audio/mp4"
