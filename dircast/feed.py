@@ -37,6 +37,8 @@ def generate_feed(
     fg.description(channel_dict["description"])
     if "image_url" in channel_dict:
         fg.podcast.itunes_image(channel_dict["image_url"])
+    if category := channel_dict.get("category"):
+        fg.podcast.itunes_category(cat=category, sub=channel_dict.get("subcategory"))
 
     for file_metadata in reversed(file_metadatas):
         add_entry(fg, file_metadata)

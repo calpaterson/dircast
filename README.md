@@ -29,9 +29,16 @@ description: A show about everything
 base_url: http://www.mywebsite.com/everything-podcast/
 # image_url is optional
 image_url: http://www.mywebsite.com/everything-podcast/folder.jpg
+# Optional podcast category and subcategory
+category: Religion & Spirituality
+subcategory: Buddhism
 ```
 
 The `base_url` part should be where you will host your podcast.
+
+Use the names from the [Apple Podcasts category list](https://podcasters.apple.com/support/1691-apple-podcasts-categories).
+You can omit `subcategory` for a top-level category. Without `category`, Dircast
+leaves both fields out of the feed.
 
 Then (in the same directory) use it like this:
 
