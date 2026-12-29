@@ -1,7 +1,7 @@
 import hashlib
 from datetime import UTC, datetime, timedelta
 from logging import getLogger
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 
 import mutagen
 import yaml
@@ -65,7 +65,7 @@ def get_file_metadata(channel_url, mimetype, path):
         title = tag_info["title"][0]
     except KeyError:
         title = path.name
-    link = urljoin(channel_url, path.name)
+    link = urljoin(channel_url, quote(path.name))
     mtime = path.stat().st_mtime
     md = FileMetadata(
         id=hashlib.sha1(title.encode()).hexdigest(),

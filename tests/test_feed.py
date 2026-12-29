@@ -1,5 +1,6 @@
 from os import path
 from pathlib import Path
+from shutil import copyfile
 from urllib.parse import urljoin
 
 from lxml import etree
@@ -43,3 +44,19 @@ def test_feed_enclosure_uses_file_mimetype():
     item = tree.findall("channel")[0].findall("item")[0]
     enclosure = item.findall("enclosure")[0]
     assert enclosure.get("type") == "audio/mp4"
+
+
+def test_enclosure_encodes_the_filename_without_changing_the_title(tmp_path):
+    source = HERE / "test_data" / "2"
+    channel = load_channel_file(source)
+    filename = "Episode #1 - 100%.m4a"
+    copyfile(source / "1-some-silence.m4a", tmp_path / filename)
+
+    files = find_files(channel["base_url"], tmp_path)
+    feed = generate_feed(channel, "index.rss", files)
+    item = etree.fromstring(feed).find("channel/item")
+
+    assert item.findtext("title") == filename
+    assert item.find("enclosure").get("url") == (
+        channel["base_url"] + "Episode%20%231%20-%20100%25.m4a"
+    )
